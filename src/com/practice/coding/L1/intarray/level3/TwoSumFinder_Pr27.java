@@ -23,11 +23,11 @@ public class TwoSumFinder_Pr27 {
                 })
                 .filter(Objects::nonNull)
                 .findFirst();
+pair.ifPresent(p -> System.out.printf("Pair found: (%d, %d)%n", p[0], p[1]));
+      // pair.ifPresentOrElse(
+              //  p -> System.out.printf("Pair found: (%d, %d)%n", p[0], p[1]);
+              // () -> System.out.println("No pair found.")
 
-       // pair.ifPresentOrElse(
-       //         p -> System.out.printf("Pair found: (%d, %d)%n", p[0], p[1]),
-       //         () -> System.out.println("No pair found.")
-       // );
     }
     }
 

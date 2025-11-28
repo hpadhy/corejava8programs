@@ -9,7 +9,7 @@ public class ReplaceCharPr82 {
     char replacement = 'J';
 
 // Replace character at index
- //   str = str.subString(0, index) + replacement + str.substring(index + 1);
-//System.out.println(str); // Output: Hello Jor
+   str = str.substring(0, index) + replacement + str.substring(index + 1);
+System.out.println(str); // Output: Hello Jor
 }
 }

@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class FirstNonRepeatedCharPr76 {
+    public static void main(String[] args) {
     String input = "swiss";
 
     // Create a frequency map using Streams
@@ -19,7 +20,7 @@ public class FirstNonRepeatedCharPr76 {
             .filter(entry -> entry.getValue() == 1)
             .map(Map.Entry::getKey)
             .findFirst();
-
 // Display the result
-//System.out.println(result.isPresent() ? "First non-repeating character: " + result.get() : "No non-repeating character found.");
+System.out.println(result.isPresent() ? "First non-repeating character: " + result.get() : "No non-repeating character found.");
+    }
 }

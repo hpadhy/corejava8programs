@@ -4,11 +4,8 @@ import java.util.Scanner;
 
 public class FactorialPr87 {
     public static void main(String[] args) {
-
-
         Scanner scanner = new Scanner(System.in);
-
-//System.out.print("Enter an integer: ");
+System.out.print("Enter an integer: ");
         int num = scanner.nextInt();
         long factorial = 1;
 
@@ -16,6 +13,6 @@ public class FactorialPr87 {
             factorial *= i;
         }
 
-//System.out.println("Factorial of " + num + " is " + factorial);
+System.out.println("Factorial of " + num + " is " + factorial);
     }
 }

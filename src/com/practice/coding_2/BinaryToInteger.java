@@ -1,21 +1,57 @@
 package com.practice.coding_2;
 
 public class BinaryToInteger {
-    public static void main(String[] args) {
-        String binaryString = "1010"; // Binary representation
-        int decimal = Integer.parseInt(binaryString, 2); // Convert to decimal
-        System.out.println("Binary: " + binaryString + ", Decimal: " + decimal);
+    public static void StringBinaryToDecimal(String s)
+    {
+        int ans = 0, i, p = 0;
 
-        //2nd way
-        String binaryString = "1101"; // Binary representation
-        int decimal = 0;
-        int length = binaryString.length();
+        // length of String
+        int len = s.length();
 
-        for (int i = 0; i < length; i++) {
-            if (binaryString.charAt(i) == '1') {
-                decimal += Math.pow(2, length - i - 1); // Add power of 2 for each '1'
+        // Traversing the String
+        for (i = len - 1; i >= 0; i--) {
+
+            if (s.charAt(i) == '1') {
+                // Calculating Decimal Number
+                ans += Math.pow(2, p);
             }
+            // incrementing value of p
+            p++;
         }
-        System.out.println("Binary: " + binaryString + ", Decimal: " + decimal);
+        System.out.println("Decimal Equivalent of " + s
+                + " is " + ans);
+    }
+
+    public static void IntegerBinaryToDecimal(int num)
+    {
+        int ans = 0, rem = 0, temp = num;
+        int i = 0;
+        while (num != 0) {
+
+            // remainder when num is
+            // divided by 10
+            rem = num % 10;
+
+            // quotient
+            num /= 10;
+
+            // Calculating decimal number
+            ans += rem * Math.pow(2, i);
+
+            i++;
+        }
+
+        System.out.println("Decimal Equivalent of " + temp
+                + " is " + ans);
+    }
+
+    // main function
+    public static void main(String[] args)
+    {
+        int num = 1010;
+        String s = "1100";
+
+        IntegerBinaryToDecimal(num);
+        StringBinaryToDecimal(s);
     }
 }

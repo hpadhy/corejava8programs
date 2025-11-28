@@ -1,44 +1,31 @@
 package com.practice.coding_2;
 
-import java.util.Comparator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
-public class SortByFrequencyAscendingPr88 {public static String sortByFrequency(String input) {
-    if (input == null) {
-        throw new IllegalArgumentException("Input string cannot be null");
-    }
-    if (input.isEmpty()) {
-        return ""; // Return empty string if input is empty
-    }
-
-    // Step 1: Count frequency of each character
-    Map<Character, Long> frequencyMap = input.chars()
-            .mapToObj(c -> (char) c)
-            .collect(Collectors.groupingBy(c -> c, LinkedHashMap::new, Collectors.counting()));
-
-    // Step 2: Sort characters by frequency (ascending), then alphabetically
-    return frequencyMap.entrySet().stream()
-            .sorted(Comparator
-                    .comparingLong(Map.Entry<Character, Long>::getValue) // frequency ascending
-                    .thenComparing(Map.Entry::getKey)) // alphabetical if same frequency
-            .map(entry -> String.valueOf(entry.getKey()).repeat(entry.getValue().intValue()))
-            .collect(Collectors.joining());
-}
-
+public class SortByFrequencyAscendingPr88 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter a string: ");
-        String input = sc.nextLine();
+        {
 
-        try {
-            String sorted = sortByFrequency(input);
-            System.out.println("Sorted by frequency (ascending): " + sorted);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Error: " + e.getMessage());
+            // Example input array
+            Integer[] arr = {4, 5, 6, 5, 4, 3, 2, 2, 2,2,2, 6};
+
+
+            // Step 1: Count frequency of each element
+            Map<Integer, Long> frequencyMap = Arrays.stream(arr)
+                    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+
+            // Step 2: Sort by frequency (ascending), then by value (ascending)
+            List<Integer> sortedList1 = Arrays.stream(arr)
+                    .sorted(Comparator
+                            .comparingLong((Integer num) -> frequencyMap.get(num)) // frequency ascending
+                            .thenComparingInt(num -> num)) // value ascending if same frequency
+                    .collect(Collectors.toList());
+
+
+            System.out.println(sortedList1);
+
         }
     }
-
 }

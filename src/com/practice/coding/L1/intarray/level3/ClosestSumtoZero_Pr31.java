@@ -40,7 +40,7 @@ public class ClosestSumtoZero_Pr31 {
     }
 
     public static void main(String[] args) {
-        int[] arr = {1, 60, -10, 70, -80, 85};
+        int[] arr = {10, 60, -10, 70, -80, 85};
 
         System.out.println("Input array: " + Arrays.toString(arr));
     }

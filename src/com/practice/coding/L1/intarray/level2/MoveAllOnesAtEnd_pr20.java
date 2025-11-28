@@ -2,7 +2,7 @@ package com.practice.coding.L1.intarray.level2;
 
 import java.util.Arrays;
 
-public class MoveAllZeroAtEnd_pr20 {
+public class MoveAllOnesAtEnd_pr20 {
     public static void moveOnesToEnd(int[] arr) {
         int n = arr.length;
         int index = 0; // Pointer for placing non-1 elements
